@@ -26,7 +26,7 @@ from wow_diktate import (
 
 MODEL_SIZES = ["tiny", "base", "small", "medium", "large-v3"]
 LANGUAGES = ["auto", "en", "pt", "es", "de", "fr", "ru"]
-CURRENT_VERSION = "0.2.0"
+CURRENT_VERSION = "0.2.1"
 GITHUB_API = "https://api.github.com/repos/hellker/wow-diktate/releases/latest"
 GITHUB_RELEASES_URL = "https://github.com/hellker/wow-diktate/releases"
 
@@ -439,6 +439,7 @@ class WowDiktateApp:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--version", action="version", version=f"WoW Diktate {CURRENT_VERSION}")
     parser.add_argument("--dry-run", action="store_true",
                         help="start in test mode: show the message instead of typing it")
     parser.add_argument("--verbose", action="store_true",

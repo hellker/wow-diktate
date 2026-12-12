@@ -320,11 +320,13 @@ def type_and_send(text, stop_event=None):
         start = time.monotonic()
         timeout = max(10, 2 + len(input_text or args[-1]) * 0.1) if args[0] == "type" else 10
         code, output = _run_ydotool(*args, timeout=timeout, input_text=input_text)
-        log.info("ydotool %s took %.2fs", args[0], time.monotonic() - start)
         if code != 0:
             raise RuntimeError(f"ydotool {args[0]} failed ({code}): {output}")
-        if index == len(commands) - 1:
-            return True  # the final Enter has committed the send
+        final = index == len(commands) - 1
+        action = "send (Enter)" if final else "open chat (Enter)" if index == 0 else "insert"
+        log.info("ydotool %s completed in %.2fs", action, time.monotonic() - start)
+        if final:
+            return True  # ydotool emitted Enter, game receipt is unknown
         if stop_event is not None:
             if stop_event.wait(0.1):
                 return False

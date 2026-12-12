@@ -45,6 +45,11 @@ No channel word → defaults to `/s `.
 
 Get the latest from [Releases](https://github.com/hellker/wow-diktate/releases).
 Source changes require a newly built AppImage; existing release files do not update themselves.
+Check the build with `./WoW_Diktate-x86_64_v0.2.1.AppImage --version`.
+To test the package, quit any older tray instance, launch the new AppImage with
+`--verbose`, then left-click its tray icon. A shortcut bound to a separate script
+will still run that script. The log distinguishes opening chat from sending Enter,
+but only the game can confirm delivery.
 
 ### Arch
 ```bash
