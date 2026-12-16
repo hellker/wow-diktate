@@ -25,7 +25,7 @@ from wow_diktate import (
 )
 
 MODEL_SIZES = ["tiny", "base", "small", "medium", "large-v3"]
-LANGUAGES = ["auto", "en", "pt", "es", "de", "fr", "ru"]
+LANGUAGES = ["auto", "en", "pt", "es", "de", "fr", "ru", "ja"]
 CURRENT_VERSION = "0.2.1"
 GITHUB_API = "https://api.github.com/repos/hellker/wow-diktate/releases/latest"
 GITHUB_RELEASES_URL = "https://github.com/hellker/wow-diktate/releases"
